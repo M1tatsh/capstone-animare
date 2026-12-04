@@ -26,6 +26,7 @@ namespace Gameplay.Player
         private ViewRotator viewRotator;
         private CameraLookAround cameraLookAround;
         private ContextDialogueManager dialogueManager;
+        private Animator animator;
         #endregion
 
         void Start()
@@ -35,6 +36,7 @@ namespace Gameplay.Player
             doubleJumpAbility = GetComponent<DoubleJumpAbility>();
             glideAbility = GetComponent<GlideAbility>();
             shrinkAbility = GetComponent<ShrinkAbility>();
+            animator = GetComponentInChildren<Animator>();
 
             radialSelection = FindAnyObjectByType<RadialSelection>();
             viewRotator = FindAnyObjectByType<ViewRotator>();
@@ -52,6 +54,11 @@ namespace Gameplay.Player
             {
                 // viewRotator is null here, so calling a method on it would crash. nameof gives the class name safely.
                 Debug.LogError($"PlayerController: {nameof(ViewRotator)} is missing in the scene!");
+            }
+
+            if (animator == null)
+            {
+                Debug.LogError($"PlayerController: {nameof(Animator)} is missing in the scene!");
             }
             #endregion
         }
@@ -129,7 +136,6 @@ namespace Gameplay.Player
 
             if (button.isPressed)
             {
-                //queues the jump request
                 playerMovement.RequestJump();
             }
 
@@ -287,13 +293,6 @@ namespace Gameplay.Player
             {
                 dialogueManager.Interact();
             }
-        }
-
-        private void FixedUpdate()
-        {
-            //Vector3 movement2D = new Vector3(move.x, move.y, 0f);
-
-            //playerMovement.Walk(move.x);
         }
     }
 }

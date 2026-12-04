@@ -421,6 +421,7 @@ namespace Gameplay.Player
         /// Record falls for PlaytestLogger.
         /// </summary>
         public static event System.Action<PlayerMovement, Vector3, Vector3> FellOutOfLevel;
+        public event System.Action Jumped;
 
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -660,6 +661,7 @@ namespace Gameplay.Player
                 collisionCheck.IsGrounded = false;
 
                 PlayPlayerSound(jumpSound);
+                Jumped?.Invoke();
             }
 
         }

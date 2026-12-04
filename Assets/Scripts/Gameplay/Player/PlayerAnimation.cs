@@ -30,6 +30,7 @@ namespace Gameplay.Player
         [SerializeField] private string onClimbableParameterName = "isOnClimbable";
         [Tooltip("Optional bool parameter that is true while carrying a block.")]
         [SerializeField] private string carryingParameterName = "isCarrying";
+        [SerializeField] private string jumpedTriggerName = "Jumped";
 
         [Header("Walking")]
         [Tooltip("The player counts as walking when they move faster than this, in units per second. " +
@@ -56,6 +57,8 @@ namespace Gameplay.Player
         private bool hasGroundedParameter;
         private bool hasHangingParameter;
         private bool hasClimbingParameter;
+        private int jumpedTriggerId;
+        private bool hasJumpedTrigger;
 
         void Awake()
         {
@@ -90,6 +93,26 @@ namespace Gameplay.Player
             hasOnClimbableParameter = HasParameter(onClimbableParameterName, AnimatorControllerParameterType.Bool, false);
             carryingParameterId = Animator.StringToHash(carryingParameterName);
             hasCarryingParameter = HasParameter(carryingParameterName, AnimatorControllerParameterType.Bool, false);
+            jumpedTriggerId = Animator.StringToHash(jumpedTriggerName);
+            hasJumpedTrigger = HasParameter(jumpedTriggerName, AnimatorControllerParameterType.Trigger, false);
+        }
+
+        void OnEnable()
+        {
+            if (playerMovement != null)
+                playerMovement.Jumped += OnJumped;
+        }
+
+        void OnDisable()
+        {
+            if (playerMovement != null)
+                playerMovement.Jumped -= OnJumped;
+        }
+
+        private void OnJumped()
+        {
+            if (hasJumpedTrigger)
+                animator.SetTrigger(jumpedTriggerId);
         }
 
         void Start()
