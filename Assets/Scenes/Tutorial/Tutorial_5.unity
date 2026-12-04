@@ -17314,6 +17314,7 @@ MonoBehaviour:
   rabbitAvailable: 0
   crowAvailable: 0
   antAvailable: 0
+  monkeyAvailable: 0
 --- !u!1001 &1836505540
 PrefabInstance:
   m_ObjectHideFlags: 0

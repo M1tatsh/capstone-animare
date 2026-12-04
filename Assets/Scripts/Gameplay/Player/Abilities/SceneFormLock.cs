@@ -8,6 +8,7 @@ namespace Gameplay.Player
         [SerializeField] private bool rabbitAvailable = true;
         [SerializeField] private bool crowAvailable = true;
         [SerializeField] private bool antAvailable = true;
+        [SerializeField] private bool monkeyAvailable = true;
 
         void Start()
         {
@@ -20,6 +21,7 @@ namespace Gameplay.Player
             formManager.SetFormUnlocked(PlayerForm.Rabbit, rabbitAvailable);
             formManager.SetFormUnlocked(PlayerForm.Crow, crowAvailable);
             formManager.SetFormUnlocked(PlayerForm.Ant, antAvailable);
+            formManager.SetFormUnlocked(PlayerForm.Monkey, monkeyAvailable);
         }
     }
 }

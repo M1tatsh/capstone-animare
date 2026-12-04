@@ -27,6 +27,7 @@ GameObject:
   - component: {fileID: -9149280644360051109}
   - component: {fileID: 5545633500534809922}
   - component: {fileID: 4473623094835143168}
+  - component: {fileID: 7300000000000000001}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -354,6 +355,36 @@ MonoBehaviour:
   extraJumps: 1
   jumpForceMultiplier: 1
   airJumpSound: {fileID: 11400000, guid: 8459971787d1a8440a07533bf5d5eaa2, type: 2}
+--- !u!114 &7300000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3719121380565931121}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bdcedb764145ca9aa3a2c154acd4d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.SwingAbility
+  maxRopeLength: 7
+  minRopeLength: 1.5
+  throwSpeed: 40
+  swingGravity: 30
+  pumpAcceleration: 12
+  swingDamping: 0.15
+  maxSwingAngle: 110
+  attachPull: 0.4
+  releaseJumpSpeed: 6
+  fallGravity: 29.81
+  maxFallSpeed: 25
+  airControl: 6
+  maxFlightTime: 2
+  tailMaterial: {fileID: 0}
+  tailColor: {r: 0.45, g: 0.28, b: 0.15, a: 1}
+  tailWidth: 0.1
+  throwSound: {fileID: 0}
+  attachSound: {fileID: 0}
 --- !u!114 &1210778331805400983
 MonoBehaviour:
   m_ObjectHideFlags: 0

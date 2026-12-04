@@ -9,7 +9,8 @@ namespace Gameplay.Player
         Fox,
         Rabbit,
         Crow,
-        Ant
+        Ant,
+        Monkey
     }
 
     [RequireComponent(typeof(CollisionCheck))]
@@ -19,12 +20,14 @@ namespace Gameplay.Player
         [SerializeField] private int rabbitSlot = 2;
         [SerializeField] private int crowSlot = 3;
         [SerializeField] private int antSlot = 4;
+        [SerializeField] private int monkeySlot = 5;
 
         [SerializeField] private GameObject reaperModel;
         [SerializeField] private GameObject foxModel;
         [SerializeField] private GameObject rabbitModel;
         [SerializeField] private GameObject crowModel;
         [SerializeField] private GameObject antModel;
+        [SerializeField] private GameObject monkeyModel;
 
         //Josh: one sound for changing into each form. Leave any of them empty for no sound.
         [Header("Transformation Sounds")]
@@ -33,6 +36,7 @@ namespace Gameplay.Player
         [SerializeField] private SoundEffect rabbitSound;
         [SerializeField] private SoundEffect crowSound;
         [SerializeField] private SoundEffect antSound;
+        [SerializeField] private SoundEffect monkeySound;
 
         //Josh: which forms the player has. Locked forms can't be picked from the radial menu.
         //The SaveManager saves and loads these, and FormUnlock unlocks them during play.
@@ -41,6 +45,7 @@ namespace Gameplay.Player
         [SerializeField] private bool rabbitUnlocked = true;
         [SerializeField] private bool crowUnlocked = true;
         [SerializeField] private bool antUnlocked = true;
+        [SerializeField] private bool monkeyUnlocked = true;
 
         /// <summary>
         /// Runs when a form is unlocked (for a sound, or to update the radial menu).
@@ -51,6 +56,7 @@ namespace Gameplay.Player
         private DoubleJumpAbility doubleJumpAbility;
         private GlideAbility glideAbility;
         private ShrinkAbility shrinkAbility;
+        private SwingAbility swingAbility;
         private CollisionCheck collisionCheck;
         private PlayerMovement playerMovement;
         private RadialSelection radialSelection;
@@ -62,6 +68,7 @@ namespace Gameplay.Player
             doubleJumpAbility = GetComponent<DoubleJumpAbility>();
             glideAbility = GetComponent<GlideAbility>();
             shrinkAbility = GetComponent<ShrinkAbility>();
+            swingAbility = GetComponent<SwingAbility>();
             collisionCheck = GetComponent<CollisionCheck>();
             playerMovement = GetComponent<PlayerMovement>();
         }
@@ -127,6 +134,10 @@ namespace Gameplay.Player
             {
                 SetForm(PlayerForm.Ant);
             }
+            else if (slot == monkeySlot)
+            {
+                SetForm(PlayerForm.Monkey);
+            }
         }
 
         public void SetForm(PlayerForm form)
@@ -168,6 +179,11 @@ namespace Gameplay.Player
                 shrinkAbility.enabled = form == PlayerForm.Ant;
             }
 
+            if (swingAbility != null)
+            {
+                swingAbility.enabled = form == PlayerForm.Monkey;
+            }
+
             if (reaperModel != null)
             {
                 reaperModel.SetActive(form == PlayerForm.Reaper);
@@ -191,6 +207,11 @@ namespace Gameplay.Player
             if (antModel != null)
             {
                 antModel.SetActive(form == PlayerForm.Ant);
+            }
+
+            if (monkeyModel != null)
+            {
+                monkeyModel.SetActive(form == PlayerForm.Monkey);
             }
 
             if (formChanged)
@@ -228,6 +249,10 @@ namespace Gameplay.Player
             {
                 sound = antSound;
             }
+            else if (form == PlayerForm.Monkey)
+            {
+                sound = monkeySound;
+            }
 
             //through playermovement so it gets muffled behind buildings like the other player sounds.
             if (playerMovement != null)
@@ -257,6 +282,8 @@ namespace Gameplay.Player
                 return crowUnlocked;
             if (form == PlayerForm.Ant)
                 return antUnlocked;
+            if (form == PlayerForm.Monkey)
+                return monkeyUnlocked;
 
             return true;
         }
@@ -276,6 +303,8 @@ namespace Gameplay.Player
                 crowUnlocked = unlocked;
             else if (form == PlayerForm.Ant)
                 antUnlocked = unlocked;
+            else if (form == PlayerForm.Monkey)
+                monkeyUnlocked = unlocked;
 
             //default to reaper if current form gets locked somehow.
             if (!IsFormUnlocked(currentForm))
