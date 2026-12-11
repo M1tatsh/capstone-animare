@@ -2530,6 +2530,7 @@ MonoBehaviour:
   crowAvailable: 0
   antAvailable: 0
   monkeyAvailable: 0
+  bearAvailable: 0
 --- !u!1001 &83519728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47117,7 +47118,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8918972045182421341, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: nextScene
-      value: Tutorial_8
+      value: LVL5_1
       objectReference: {fileID: 0}
     - target: {fileID: 9065607887865519972, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_Name
