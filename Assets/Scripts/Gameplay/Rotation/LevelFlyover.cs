@@ -103,7 +103,7 @@ namespace Gameplay.Rotation
             willPlay = !(playOnlyFirstTime && HasBeenSeen && !showEveryTime)
                 && FindAnyObjectByType<TitleMenuBehavior>() == null;
 
-            if (willPlay && muteWorldSounds)
+            if (willPlay && muteWorldSounds && enabled)
             {
                 AudioManager.SetWorldSoundsMuted(true);
                 hasMutedWorldSounds = true;
@@ -114,6 +114,12 @@ namespace Gameplay.Rotation
         {
             if (!willPlay)
                 return;
+
+            if (muteWorldSounds && !hasMutedWorldSounds)
+            {
+                AudioManager.SetWorldSoundsMuted(true);
+                hasMutedWorldSounds = true;
+            }
 
             mainCamera = Camera.main;
 

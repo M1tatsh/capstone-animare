@@ -20,6 +20,9 @@ namespace Gameplay.Player
         public float resumeDelay = 0.2f;
         public UnityEvent<int> OnPartSelected;
 
+        [Header("Access")]
+        [SerializeField] private bool menuLocked = false;
+
         static float ANGLE_BETWEEN_PART = 10f;
 
         private List<GameObject> spawnedParts = new List<GameObject>();
@@ -54,6 +57,9 @@ namespace Gameplay.Player
         {
             if (isPressed)
             {
+                if (menuLocked)
+                    return;
+
                 OpenMenu();
             }
             else
@@ -205,6 +211,21 @@ namespace Gameplay.Player
         public bool IsMenuOpen
         {
             get { return isMenuOpen; }
+        }
+
+        public bool IsMenuLocked
+        {
+            get { return menuLocked; }
+        }
+
+        public void LockMenu()
+        {
+            menuLocked = true;
+        }
+
+        public void UnlockMenu()
+        {
+            menuLocked = false;
         }
     }
 }
