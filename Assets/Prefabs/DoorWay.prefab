@@ -49,10 +49,19 @@ MonoBehaviour:
   promptText: '[F] Interact'
   promptImage: {fileID: 0}
   pages: []
+  typeOutPages: 1
+  voiceSound: {fileID: 0}
+  charactersPerSecond: 0
   showDistance: 1.5
   ignoreDepth: 0
+  onlyWhenFacingCamera: 0
+  facing: 1
+  facingTolerance: 45
   textboxOffset: {x: 0, y: 1, z: 0}
   onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  onDialogueFinished:
     m_PersistentCalls:
       m_Calls: []
 --- !u!114 &8918972045182421341
@@ -85,7 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Progression.StageExitDoor
   lockedPrompt: 'Locked: find {0} more'
-  unlockedPrompt: '[F] Enter'
+  unlockedPrompt: '[F] Next Stage'
   lockedVisual: {fileID: 0}
   unlockedVisual: {fileID: 0}
   onUnlocked:

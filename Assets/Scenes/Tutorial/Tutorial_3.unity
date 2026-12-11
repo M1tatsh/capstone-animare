@@ -15626,7 +15626,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d45edc65b196d454aa081a69ff585077, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NextSceneObject
-  nextScene: Tutorial_4
+  nextScene: LVL1_1
   useFade: 1
   fadeOutDuration: 0.5
   fadeInDuration: 0.5
@@ -20960,6 +20960,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &2133819590
 Transform:
   m_ObjectHideFlags: 0

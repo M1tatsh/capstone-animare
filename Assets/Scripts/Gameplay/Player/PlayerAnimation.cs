@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Gameplay.Player
@@ -13,6 +14,13 @@ namespace Gameplay.Player
     [RequireComponent(typeof(PlayerMovement))]
     public class PlayerAnimation : MonoBehaviour
     {
+        [System.Serializable]
+        public class FormAnimatorSet
+        {
+            public PlayerForm form;
+            public AnimatorOverrideController overrideController;
+        }
+
         [Header("References (found automatically if left empty)")]
         [SerializeField] private Animator animator;
         [SerializeField] private SpriteRenderer spriteRenderer;
@@ -41,6 +49,9 @@ namespace Gameplay.Player
         [Tooltip("Tick this if the sprite art faces right. Untick it if the art faces left (the Reaper sprites face left).")]
         [SerializeField] private bool spriteFacesRight = false;
 
+        [Header("Form Animations")]
+        [SerializeField] private List<FormAnimatorSet> formAnimatorSets = new List<FormAnimatorSet>();
+
         private PlayerMovement playerMovement;
         private Vector3 positionLastFrame;
 
@@ -60,9 +71,16 @@ namespace Gameplay.Player
         private int jumpedTriggerId;
         private bool hasJumpedTrigger;
 
+        private PlayerFormManager formManager;
+        private RuntimeAnimatorController startingController;
+        private PlayerForm formShown;
+        private bool hasShownForm;
+        private bool formAnimationsSwapped;
+
         void Awake()
         {
             playerMovement = GetComponent<PlayerMovement>();
+            formManager = GetComponent<PlayerFormManager>();
 
             if (animator == null)
                 animator = GetComponentInChildren<Animator>();
@@ -76,6 +94,8 @@ namespace Gameplay.Player
                 enabled = false;
                 return;
             }
+
+            startingController = animator.runtimeAnimatorController;
 
             walkingParameterId = Animator.StringToHash(walkingParameterName);
             groundedParameterId = Animator.StringToHash(groundedParameterName);
@@ -123,6 +143,8 @@ namespace Gameplay.Player
         //LateUpdate runs after PlayerMovement has moved the player this frame.
         void LateUpdate()
         {
+            UpdateFormAnimations();
+
             bool isGrounded = playerMovement.IsGrounded;
             bool isWalking = isGrounded && GetScreenSpeed() > minimumWalkSpeed;
 
@@ -145,6 +167,12 @@ namespace Gameplay.Player
                 animator.SetBool(carryingParameterId, playerMovement.IsCarrying);
 
             UpdateFacing();
+
+            if (formAnimationsSwapped)
+            {
+                formAnimationsSwapped = false;
+                animator.Update(0f);
+            }
 
             positionLastFrame = transform.position;
         }
@@ -180,6 +208,61 @@ namespace Gameplay.Player
                 spriteRenderer.flipX = !isFacingRight;
             else
                 spriteRenderer.flipX = isFacingRight;
+        }
+
+        private void UpdateFormAnimations()
+        {
+            if (formManager == null)
+                return;
+
+            PlayerForm currentForm = formManager.CurrentForm;
+
+            if (hasShownForm && currentForm == formShown)
+                return;
+
+            bool keepAnimationState = hasShownForm;
+            hasShownForm = true;
+            formShown = currentForm;
+
+            RuntimeAnimatorController controllerToUse = FindControllerForForm(currentForm);
+
+            if (controllerToUse == null || animator.runtimeAnimatorController == controllerToUse)
+                return;
+
+            AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+
+            animator.runtimeAnimatorController = controllerToUse;
+
+            if (keepAnimationState)
+                animator.Play(stateInfo.fullPathHash, 0, stateInfo.normalizedTime);
+
+            formAnimationsSwapped = true;
+        }
+
+        private RuntimeAnimatorController FindControllerForForm(PlayerForm form)
+        {
+            AnimatorOverrideController formController = FindOverrideController(form);
+
+            if (formController != null)
+                return formController;
+
+            AnimatorOverrideController reaperController = FindOverrideController(PlayerForm.Reaper);
+
+            if (reaperController != null)
+                return reaperController;
+
+            return startingController;
+        }
+
+        private AnimatorOverrideController FindOverrideController(PlayerForm form)
+        {
+            foreach (FormAnimatorSet formAnimatorSet in formAnimatorSets)
+            {
+                if (formAnimatorSet.form == form)
+                    return formAnimatorSet.overrideController;
+            }
+
+            return null;
         }
 
         private bool HasParameter(string parameterName, AnimatorControllerParameterType parameterType, bool warnIfMissing)

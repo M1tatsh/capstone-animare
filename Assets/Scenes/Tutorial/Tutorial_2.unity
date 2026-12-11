@@ -17581,7 +17581,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1090773920620302199, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: orthographic size
-      value: 5
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1090773920620302199, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -17601,7 +17601,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9011546079817188102, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 9011546079817188102, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17613,7 +17613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9105426311985488535, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -6
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 9105426311985488535, guid: 0769ee9f85262f54a98040445a2582fa, type: 3}
       propertyPath: m_LocalPosition.y

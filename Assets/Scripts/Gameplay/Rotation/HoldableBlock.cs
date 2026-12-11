@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Gameplay.Player;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -14,6 +15,16 @@ namespace Gameplay.Rotation
     /// </summary>
     public class HoldableBlock : MonoBehaviour
     {
+        [Header("Carrying")]
+        [Min(0f)]
+        [SerializeField] private float weight = 1f;
+        [SerializeField] private bool requiresForm = false;
+        [SerializeField] private PlayerForm requiredForm = PlayerForm.Reaper;
+
+        public float Weight => weight;
+        public bool RequiresForm => requiresForm;
+        public PlayerForm RequiredForm => requiredForm;
+
         [Header("Events")]
         [Tooltip("Runs when the player picks this block up. For sounds or effects.")]
         [SerializeField] private UnityEvent onPickedUp = new UnityEvent();

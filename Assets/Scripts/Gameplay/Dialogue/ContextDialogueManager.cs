@@ -23,6 +23,7 @@ namespace Gameplay.Dialogue
     /// objects' prompts wait until it is closed.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
+    [DefaultExecutionOrder(200)]
     public class ContextDialogueManager : MonoBehaviour
     {
         [Tooltip("How long the textbox takes to fade in or out, in seconds.")]
@@ -355,11 +356,19 @@ namespace Gameplay.Dialogue
 
             pageIndex++;
 
+            ContextDialogue finishedDialogue = null;
+
             //after the last page, go back to the prompt.
             if (pageIndex >= currentDialogue.PageCount)
+            {
                 pageIndex = -1;
+                finishedDialogue = currentDialogue;
+            }
 
             ShowCurrentContent();
+
+            if (finishedDialogue != null)
+                finishedDialogue.FinishDialogue();
         }
 
         /// <summary>
