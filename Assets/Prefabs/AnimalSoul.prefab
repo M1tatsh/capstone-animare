@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50a845afa2c4c1f40b57bca0a71d2a2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Data.Audio.SoundEffectEmitter
-  soundEffect: {fileID: 11400000, guid: e37e88f29efa96d448e6b81d9c0d18c2, type: 2}
+  soundEffect: {fileID: 11400000, guid: 306c609292c171948b5c3662e20ae347, type: 2}
   options:
     volumeMultiplier: 1
     pitchMultiplier: 0.5
@@ -138,8 +138,8 @@ MonoBehaviour:
   loop: 1
   useHearingRange: 1
   hearingRange:
-    fullVolumeRadius: 1.5
-    hearingRadius: 5
+    fullVolumeRadius: 2
+    hearingRadius: 7
     ignoreDepth: 1
     muffleWithDistance: 1
     farthestMuffleCutoffFrequency: 1000
@@ -155,7 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50a845afa2c4c1f40b57bca0a71d2a2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Data.Audio.SoundEffectEmitter
-  soundEffect: {fileID: 11400000, guid: 261eb2bcc0386d04798528c231732c8c, type: 2}
+  soundEffect: {fileID: 11400000, guid: 23ee894e1530cca498089da62b907dbd, type: 2}
   options:
     volumeMultiplier: 0.6
     pitchMultiplier: 1
@@ -164,7 +164,7 @@ MonoBehaviour:
     muffleCutoffFrequency: 800
   playOnStart: 0
   loop: 0
-  useHearingRange: 1
+  useHearingRange: 0
   hearingRange:
     fullVolumeRadius: 1.5
     hearingRadius: 5

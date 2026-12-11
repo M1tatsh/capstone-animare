@@ -1035,7 +1035,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7972535850152651067, guid: 6e75ac219a5f8cc4089005fc9a67a2d0, type: 3}
       propertyPath: requiredCount
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8349637228735193640, guid: 6e75ac219a5f8cc4089005fc9a67a2d0, type: 3}
       propertyPath: pivot
@@ -2670,7 +2670,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
-  whenSeenEdgeOn: 0
+  whenSeenEdgeOn: 1
 --- !u!1001 &230465130
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2849,7 +2849,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.CameraHeightClamp
   pivot: {fileID: 0}
   useMinimumHeight: 1
-  minimumHeight: 6
+  minimumHeight: 3
   useMaximumHeight: 0
   maximumHeight: 20
   limitChangeDuration: 0.5

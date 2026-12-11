@@ -18759,26 +18759,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1358947446106453230, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
-      propertyPath: soundEffect
-      value: 
-      objectReference: {fileID: 11400000, guid: 306c609292c171948b5c3662e20ae347, type: 2}
-    - target: {fileID: 1358947446106453230, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
-      propertyPath: hearingRange.hearingRadius
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 1358947446106453230, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
-      propertyPath: hearingRange.fullVolumeRadius
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1494589592673695555, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
-      propertyPath: soundEffect
-      value: 
-      objectReference: {fileID: 11400000, guid: 23ee894e1530cca498089da62b907dbd, type: 2}
-    - target: {fileID: 1494589592673695555, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
-      propertyPath: useHearingRange
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1663894965127080434, guid: 906e33abf7e899e4eb8ee76f73f6b4b3, type: 3}
       propertyPath: m_Name
       value: AnimalSoul
