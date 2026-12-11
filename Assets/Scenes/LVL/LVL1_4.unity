@@ -13304,7 +13304,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6d3a0c70b3ad69418e3faefeaac39fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Dialogue.ContextDialogue
-  promptText: '[S] Drop Down'
+  promptText: '[S] + [Space] Drop Down'
   promptImage: {fileID: 0}
   pages: []
   typeOutPages: 1
