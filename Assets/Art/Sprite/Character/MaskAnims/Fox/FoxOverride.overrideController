@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: FoxOverride
+  m_Controller: {fileID: 9100000, guid: 02e3dfdf8c730d44a8d6e6bc3dbf58a6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 760287b8feead6a4d82c88d94e13d4c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9c6ef734c973fa54ebabe85ace2e3f73, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0fddb4bed6c59074db6c91b28aae120f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 2c3e4e244a720504ba7fb2f959e30ad7, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0ee7a367ecf383c4f825726b645fc40b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 01c91bcb89f7adb4d86a194aa6b3ed94, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d1327587bb24ff14da9ff92e5fa9c07a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 583301f73eac48f42a40f08e58eca158, type: 2}

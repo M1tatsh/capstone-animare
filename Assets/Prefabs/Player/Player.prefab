@@ -347,7 +347,7 @@ MonoBehaviour:
   crowUnlocked: 0
   antUnlocked: 0
   monkeyUnlocked: 0
-  bearUnlocked: 1
+  bearUnlocked: 0
 --- !u!114 &417637772631498720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -458,11 +458,19 @@ MonoBehaviour:
   spriteFacesRight: 0
   formAnimatorSets:
   - form: 0
-    overrideController: {fileID: 0}
+    overrideController: {fileID: 22100000, guid: effd02ce994416a4e95b85e3e80e8ede, type: 2}
   - form: 6
     overrideController: {fileID: 22100000, guid: 9b362e0813ca15f4986d020bbbfa940b, type: 2}
   - form: 4
     overrideController: {fileID: 22100000, guid: a387af11a837e9a4f991883a10cd72bc, type: 2}
+  - form: 1
+    overrideController: {fileID: 22100000, guid: e32965934be07f64badf3b812dffbc0e, type: 2}
+  - form: 2
+    overrideController: {fileID: 22100000, guid: 08dac81be9ef2ba41846590da8259c43, type: 2}
+  - form: 3
+    overrideController: {fileID: 22100000, guid: f05326b87bde2594f8306664de1571f7, type: 2}
+  - form: 5
+    overrideController: {fileID: 22100000, guid: 557d287fb6d57034f969e30fb3302889, type: 2}
 --- !u!114 &4473623094835143168
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -7,5 +7,13 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: RabbitOverride
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: 02e3dfdf8c730d44a8d6e6bc3dbf58a6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 760287b8feead6a4d82c88d94e13d4c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 5e4907dc0ec002242a72e9e3d9151743, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0fddb4bed6c59074db6c91b28aae120f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6dd5f708eea885947a1516671e5d5429, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0ee7a367ecf383c4f825726b645fc40b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 143d454329af97f4cb83e23836ca982c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d1327587bb24ff14da9ff92e5fa9c07a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a68ced107d8189041856a4f688e7cf59, type: 2}

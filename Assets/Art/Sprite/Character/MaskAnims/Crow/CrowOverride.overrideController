@@ -7,5 +7,13 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: CrowOverride
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: 02e3dfdf8c730d44a8d6e6bc3dbf58a6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 760287b8feead6a4d82c88d94e13d4c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9cdabe9526cc940429b150980b4afd00, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0fddb4bed6c59074db6c91b28aae120f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 18ff6e9793318314aad2b61f8e5a65fb, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0ee7a367ecf383c4f825726b645fc40b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 8032d904c38b5b54fa786d63e182f8ed, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d1327587bb24ff14da9ff92e5fa9c07a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 57ddd1078275bf94e82857a9d3cf70b7, type: 2}

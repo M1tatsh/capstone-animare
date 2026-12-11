@@ -7,5 +7,13 @@ AnimatorOverrideController:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: MonkeyOverride
-  m_Controller: {fileID: 0}
-  m_Clips: []
+  m_Controller: {fileID: 9100000, guid: 02e3dfdf8c730d44a8d6e6bc3dbf58a6, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 760287b8feead6a4d82c88d94e13d4c3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 0b7571927ff6ce1439c22d94362fdf15, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0fddb4bed6c59074db6c91b28aae120f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 49c25fcb92ca7c34cabb3ac4a63b6b20, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0ee7a367ecf383c4f825726b645fc40b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 58cba76762a049d4e87b6326cc01580c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: d1327587bb24ff14da9ff92e5fa9c07a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 6373fef7a77bbba4c80f56b4e7bba6ef, type: 2}

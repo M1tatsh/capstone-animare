@@ -8428,6 +8428,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &816219427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13977,6 +13978,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &1434654351
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14645,6 +14647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &1491180584
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18470,6 +18473,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &1893578357
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19656,6 +19660,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  onDialogueFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!4 &2045663295
 Transform:
   m_ObjectHideFlags: 0
