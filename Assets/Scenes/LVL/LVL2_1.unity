@@ -5238,65 +5238,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!1 &558858273
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 558858275}
-  - component: {fileID: 558858274}
-  m_Layer: 0
-  m_Name: TransformTutorial
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &558858274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 558858273}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6dbf68f8e8da1294495c8df8e05a0da0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Dialogue.SceneTutorial
-  pages:
-  - text: You've unlocked the Transformation Wheel!
-    image: {fileID: 0}
-    advanceWithAction: {fileID: -6130356163714354010, guid: 41cc5cdb547c27c48aac175026022067, type: 3}
-    voiceSound: {fileID: 0}
-  - text: Hold CTRL to open the Transformation Wheel. Time slows down while you select
-      your transformation.
-    image: {fileID: 0}
-    advanceWithAction: {fileID: 1709227986725380716, guid: 41cc5cdb547c27c48aac175026022067, type: 3}
-    voiceSound: {fileID: 0}
-  textboxOffset: {x: 0, y: 1, z: 0}
-  startDelay: 0.5
-  tutorialName: TransformHint
-  showEveryTime: 1
-  pauseGameplayUntilFinished: 0
---- !u!4 &558858275
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 558858273}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12, y: 2, z: -5}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &583530010
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19790,7 +19731,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6d3a0c70b3ad69418e3faefeaac39fd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Dialogue.ContextDialogue
-  promptText: Pick Up
+  promptText: 
   promptImage: {fileID: 21300000, guid: 85cbb0f15b2f96d49a30d91b03f3197a, type: 3}
   pages: []
   typeOutPages: 1
@@ -20774,4 +20715,3 @@ SceneRoots:
   - {fileID: 583530010}
   - {fileID: 1227942776}
   - {fileID: 2036468975}
-  - {fileID: 558858275}

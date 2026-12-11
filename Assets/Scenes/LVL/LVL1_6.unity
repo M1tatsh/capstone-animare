@@ -752,6 +752,72 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1271787272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &72243758
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 800715435}
+    m_Modifications:
+    - target: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_Name
+      value: WoodFloor1 (70)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.0011425
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.9988585
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -6.217249e-15
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.000000029802322
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.00000020861626
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -180
+      objectReference: {fileID: 0}
+    - target: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4143705446656755317, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6fa54c8cecbe16a45a633f0a94a874c1, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+--- !u!4 &72243759 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+  m_PrefabInstance: {fileID: 72243758}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &76724543
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1540,13 +1606,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &168803091
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1508900746}
+    m_TransformParent: {fileID: 571558729}
     m_Modifications:
     - target: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
       propertyPath: m_Name
@@ -3116,7 +3183,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 571558729}
+    m_TransformParent: {fileID: 800715435}
     m_Modifications:
     - target: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
       propertyPath: m_Name
@@ -5326,6 +5393,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &456949463
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6768,10 +6836,8 @@ Transform:
   - {fileID: 980142161}
   - {fileID: 1644618373}
   - {fileID: 217601389}
-  - {fileID: 292105096}
   - {fileID: 1781814337}
   - {fileID: 2005745719}
-  - {fileID: 1556409414}
   - {fileID: 1956323304}
   - {fileID: 1393314186}
   - {fileID: 1456448959}
@@ -6808,6 +6874,8 @@ Transform:
   - {fileID: 324947125}
   - {fileID: 1698861804}
   - {fileID: 657057704}
+  - {fileID: 168803092}
+  - {fileID: 704266680}
   m_Father: {fileID: 1271787272}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &571558730
@@ -6823,6 +6891,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 1
 --- !u!1001 &581445118
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8766,7 +8835,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1508900746}
+    m_TransformParent: {fileID: 571558729}
     m_Modifications:
     - target: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
       propertyPath: m_Name
@@ -9930,6 +9999,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
   m_PrefabInstance: {fileID: 789082420}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &800715434
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 800715435}
+  - component: {fileID: 800715436}
+  m_Layer: 0
+  m_Name: Back2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &800715435
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800715434}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 292105096}
+  - {fileID: 72243759}
+  - {fileID: 1556409414}
+  m_Father: {fileID: 1271787272}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &800715436
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 800715434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11991b1d12d72da4c923588641078c80, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
+  whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &800753675
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13888,34 +14006,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: centerIcon
-      value: 
-      objectReference: {fileID: 21300000, guid: 06620e74d85db244db9daef928b105f9, type: 3}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: iconDistance
-      value: 410
-      objectReference: {fileID: 0}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: sliceIcons.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: sliceIcons.Array.data[0].form
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: sliceIcons.Array.data[0].icon
-      value: 
-      objectReference: {fileID: 21300000, guid: 1fe6f00058298144b9c46f7bb620a8d4, type: 3}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: sliceIcons.Array.data[1].form
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 8686714403335023952, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
-      propertyPath: sliceIcons.Array.data[1].icon
-      value: 
-      objectReference: {fileID: 21300000, guid: 672a9a3b8e34d2d4784b15dbec8d801e, type: 3}
     - target: {fileID: 8841976944974529454, guid: 4d6fd412df2c2b446942bfa113df1fed, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -14813,6 +14903,7 @@ Transform:
   - {fileID: 43696415}
   - {fileID: 637323265}
   - {fileID: 1284857370}
+  - {fileID: 800715435}
   - {fileID: 571558729}
   - {fileID: 607397484}
   - {fileID: 812171344}
@@ -15573,7 +15664,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6331117497227396407, guid: a7fe4009d0c053c4882b32af757b51f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 6331117497227396407, guid: a7fe4009d0c053c4882b32af757b51f5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -17813,8 +17904,6 @@ Transform:
   - {fileID: 1929446541}
   - {fileID: 1555987767}
   - {fileID: 1348973101}
-  - {fileID: 168803092}
-  - {fileID: 704266680}
   - {fileID: 435954662}
   - {fileID: 1142617802}
   - {fileID: 1924749065}
@@ -18496,7 +18585,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 571558729}
+    m_TransformParent: {fileID: 800715435}
     m_Modifications:
     - target: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
       propertyPath: m_Name
@@ -22253,6 +22342,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.ViewDependentWall
   whenSeenFaceOn: 1
+  whenSeenEdgeOn: 0
 --- !u!1001 &1916201424
 PrefabInstance:
   m_ObjectHideFlags: 0

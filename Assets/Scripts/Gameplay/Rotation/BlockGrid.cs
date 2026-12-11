@@ -49,6 +49,7 @@ namespace Gameplay.Rotation
         private readonly HashSet<Vector3Int> wallCellsSolidLookingAlongX = new HashSet<Vector3Int>();
         private readonly HashSet<Vector3Int> wallCellsSolidLookingAlongZ = new HashSet<Vector3Int>();
         private readonly HashSet<Vector3Int> wallCellsIgnoredWhenFaceOn = new HashSet<Vector3Int>();
+        private readonly HashSet<Vector3Int> wallCellsOwnDepthWhenEdgeOn = new HashSet<Vector3Int>();
         private List<Vector3Int> wallCellsBeingCollected;
         private readonly Dictionary<Vector3Int, PassageFloor> passageFloorCells = new Dictionary<Vector3Int, PassageFloor>();
         private PassageFloor passageFloorBeingAdded;
@@ -89,6 +90,7 @@ namespace Gameplay.Rotation
             wallCellsSolidLookingAlongX.Clear();
             wallCellsSolidLookingAlongZ.Clear();
             wallCellsIgnoredWhenFaceOn.Clear();
+            wallCellsOwnDepthWhenEdgeOn.Clear();
             wallCellsBeingCollected = null;
             passageFloorCells.Clear();
             passageFloorBeingAdded = null;
@@ -153,7 +155,9 @@ namespace Gameplay.Rotation
                 HashSet<Vector2Int> smallPassageCellsThisView = new HashSet<Vector2Int>();
 
                 AddVisiblePlatforms(cells, right, forward, buildingDepthsThisView, screenCells, solidCellsThisView);
-                AddVisiblePlatforms(wallCellsSolidThisView, right, forward, buildingDepthsThisView, screenCells, solidCellsThisView);
+                HashSet<Vector3Int> flattenedWallCellsThisView = new HashSet<Vector3Int>(wallCellsSolidThisView);
+                flattenedWallCellsThisView.ExceptWith(wallCellsOwnDepthWhenEdgeOn);
+                AddVisiblePlatforms(flattenedWallCellsThisView, right, forward, buildingDepthsThisView, screenCells, solidCellsThisView);
                 AddVisiblePlatforms(oneWayCells, right, forward, buildingDepthsThisView, screenCells, oneWayCellsThisView);
                 AddVisiblePlatforms(smallPassageCells, right, forward, buildingDepthsThisView, screenCells, smallPassageCellsThisView);
 
@@ -199,7 +203,7 @@ namespace Gameplay.Rotation
             {
                 wallCellsBeingCollected = new List<Vector3Int>();
                 AddBlocksFrom(current, insideOneWayGroup, insideClimbableGroup, insideSmallPassageGroup);
-                AddViewDependentWall(wallCellsBeingCollected, viewDependentWall.IgnoredWhenFaceOn);
+                AddViewDependentWall(wallCellsBeingCollected, viewDependentWall.IgnoredWhenFaceOn, viewDependentWall.OnlyBlocksOwnDepthWhenEdgeOn);
                 wallCellsBeingCollected = null;
                 return;
             }
@@ -258,7 +262,7 @@ namespace Gameplay.Rotation
                 cells.Add(blockCell);
         }
 
-        private void AddViewDependentWall(List<Vector3Int> wallCells, bool ignoredWhenFaceOn)
+        private void AddViewDependentWall(List<Vector3Int> wallCells, bool ignoredWhenFaceOn, bool ownDepthWhenEdgeOn)
         {
             if (wallCells.Count == 0)
                 return;
@@ -293,6 +297,9 @@ namespace Gameplay.Rotation
 
                 if (ignoredWhenFaceOn)
                     wallCellsIgnoredWhenFaceOn.Add(wallCell);
+
+                if (ownDepthWhenEdgeOn)
+                    wallCellsOwnDepthWhenEdgeOn.Add(wallCell);
             }
         }
 
@@ -562,6 +569,39 @@ namespace Gameplay.Rotation
                     Vector3Int cell = CellAt(view, column, row, depth);
 
                     if (cells.Contains(cell) || viewDependentWallCells.Contains(cell) || (!SmallPassagesOpen && smallPassageCells.Contains(cell)))
+                        return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool BlockedByOwnDepthWalls(
+            int view,
+            float minHorizontal,
+            float maxHorizontal,
+            float minVertical,
+            float maxVertical,
+            int depth)
+        {
+            if (wallCellsOwnDepthWhenEdgeOn.Count == 0)
+                return false;
+
+            bool cameraLooksAlongX = ViewAxes.Forward(view).x != 0;
+            HashSet<Vector3Int> wallCellsSolidThisView = cameraLooksAlongX ? wallCellsSolidLookingAlongX : wallCellsSolidLookingAlongZ;
+
+            int firstColumn = CellIndex(minHorizontal + EDGE_TOLERANCE);
+            int lastColumn = CellIndex(maxHorizontal - EDGE_TOLERANCE);
+            int firstRow = CellIndex(minVertical + EDGE_TOLERANCE);
+            int lastRow = CellIndex(maxVertical - EDGE_TOLERANCE);
+
+            for (int column = firstColumn; column <= lastColumn; column++)
+            {
+                for (int row = firstRow; row <= lastRow; row++)
+                {
+                    Vector3Int cell = CellAt(view, column, row, depth);
+
+                    if (wallCellsOwnDepthWhenEdgeOn.Contains(cell) && wallCellsSolidThisView.Contains(cell))
                         return true;
                 }
             }

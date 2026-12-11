@@ -1801,7 +1801,8 @@ namespace Gameplay.Player
             if (isBehindGeometry)
                 return grid.BlockedAtDepth(view, minHorizontal, maxHorizontal, minVertical, maxVertical, DepthLayer);
 
-            return grid.Blocked(view, minHorizontal, maxHorizontal, minVertical, maxVertical);
+            return grid.Blocked(view, minHorizontal, maxHorizontal, minVertical, maxVertical)
+                || grid.BlockedByOwnDepthWalls(view, minHorizontal, maxHorizontal, minVertical, maxVertical, DepthLayer);
         }
 
         /// <summary>
@@ -1946,7 +1947,9 @@ namespace Gameplay.Player
 
             //the player is standing on a platform on their own layer that the camera can't see.
             bool standingOnOwnLayer = HasGroundAtDepth(leftEdge, rightEdge, feetHeight, depthLayer);
-            bool visibleGroundBelow = HasVisibleGround(leftEdge, rightEdge, feetHeight);
+            float probeHeight = feetHeight - groundProbeDistance;
+            bool visibleGroundBelow = HasVisibleGround(leftEdge, rightEdge, feetHeight)
+                || grid.BlockedByOwnDepthWalls(view, leftEdge, rightEdge, probeHeight, probeHeight, depthLayer);
 
             return standingOnOwnLayer && !visibleGroundBelow;
         }
