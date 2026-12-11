@@ -3976,6 +3976,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
   m_PrefabInstance: {fileID: 348733017}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &352281327 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+  m_PrefabInstance: {fileID: 1428455827}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &359103042
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4035,7 +4040,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 889292485}
   m_SourcePrefab: {fileID: 100100000, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
 --- !u!4 &359103043 stripped
 Transform:
@@ -6932,7 +6940,7 @@ PrefabInstance:
     - target: {fileID: 4331584745531629508, guid: 6503a39cd7d5687489166467cee9c2e1, type: 3}
       propertyPath: song
       value: 
-      objectReference: {fileID: 8300000, guid: 2011f8f91abc8e44ba5f1bf766fd6e5b, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 4331584745531629508, guid: 6503a39cd7d5687489166467cee9c2e1, type: 3}
       propertyPath: onlyPlayOnTitleScreen
       value: 0
@@ -8877,7 +8885,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 777903757}
   m_SourcePrefab: {fileID: 100100000, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
 --- !u!4 &734368890 stripped
 Transform:
@@ -9696,6 +9707,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3259c11a2fba6a54085681c548a986aa, type: 3}
   m_PrefabInstance: {fileID: 775193462}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &777903753 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+  m_PrefabInstance: {fileID: 734368889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &777903757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 777903753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb5658f69770554482b8c9a30d7e463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.PassageFloor
+  pullWhenCameraOnNegativeZSide: 1
+  pullWhenCameraOnNegativeXSide: 0
+  pullWhenCameraOnPositiveZSide: 1
+  pullWhenCameraOnPositiveXSide: 0
 --- !u!1001 &784944373
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11055,6 +11087,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
   m_PrefabInstance: {fileID: 884128469}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &889292481 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+  m_PrefabInstance: {fileID: 359103042}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &889292485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889292481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb5658f69770554482b8c9a30d7e463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.PassageFloor
+  pullWhenCameraOnNegativeZSide: 1
+  pullWhenCameraOnNegativeXSide: 0
+  pullWhenCameraOnPositiveZSide: 1
+  pullWhenCameraOnPositiveXSide: 0
 --- !u!1001 &901081770
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15520,7 +15573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6331117497227396407, guid: a7fe4009d0c053c4882b32af757b51f5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6331117497227396407, guid: a7fe4009d0c053c4882b32af757b51f5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -16945,13 +16998,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2486438165447731104, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1428455832}
   m_SourcePrefab: {fileID: 100100000, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
 --- !u!4 &1428455828 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3011301742442462490, guid: efaf876dc3a98d448be470ea78f01e1f, type: 3}
   m_PrefabInstance: {fileID: 1428455827}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1428455832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 352281327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edb5658f69770554482b8c9a30d7e463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Rotation.PassageFloor
+  pullWhenCameraOnNegativeZSide: 1
+  pullWhenCameraOnNegativeXSide: 0
+  pullWhenCameraOnPositiveZSide: 1
+  pullWhenCameraOnPositiveXSide: 0
 --- !u!1001 &1437910978
 PrefabInstance:
   m_ObjectHideFlags: 0
