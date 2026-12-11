@@ -1,3 +1,4 @@
+using Data.Scene;
 using Gameplay.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,6 +17,9 @@ namespace Gameplay.Player
             void Awake()
             {
                 GetComponent<MeshRenderer>().enabled = false;
+
+                if (ScenePositionMemory.TryTake(gameObject.scene.name, out Vector3 rememberedPosition))
+                    transform.position = rememberedPosition;
 
                 GameObject player = Instantiate(playerPrefab);
                 player.transform.position = transform.position;

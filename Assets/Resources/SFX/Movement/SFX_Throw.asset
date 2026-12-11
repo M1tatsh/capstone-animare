@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c559ed6bb61b94f41917f5f8c0ce536b, type: 3}
-  m_Name: SFX_TransformBear
+  m_Name: SFX_Throw
   m_EditorClassIdentifier: Assembly-CSharp::Data.Audio.SoundEffect
   clips:
-  - {fileID: 8300000, guid: 02ce8d6f1cb52a84d9a6297e64ed2f8f, type: 3}
+  - {fileID: 8300000, guid: 26c98da03d48ce4408157d9a1145db9a, type: 3}
   volume: 1
-  pitchRange: {x: 1, y: 1}
+  pitchRange: {x: 0.95, y: 1.05}
   minimumTimeBetweenPlays: 0.05
   mixerGroupOverride: {fileID: 0}

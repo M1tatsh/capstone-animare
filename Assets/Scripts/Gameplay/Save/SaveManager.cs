@@ -156,6 +156,7 @@ namespace Gameplay.Save
         {
             collectedItemIds.Clear();
             FormUnlockMemory.Clear();
+            ScenePositionMemory.Clear();
         }
 
         #endregion

@@ -1,4 +1,5 @@
 using Data.Scene;
+using Gameplay.Player;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -25,8 +26,21 @@ public class NextSceneObject : MonoBehaviour
         Load(LoadSceneMode.Additive);
     }
 
+    void RememberPlayerPosition()
+    {
+        PlayerMovement player = FindAnyObjectByType<PlayerMovement>();
+
+        if (player == null)
+            return;
+
+        ScenePositionMemory.Remember(player.gameObject.scene.name, player.transform.position);
+    }
+
     void Load(LoadSceneMode mode)
     {
+        if (mode == LoadSceneMode.Single)
+            RememberPlayerPosition();
+
         if (useFade)
             ScreenFader.LoadSceneWithFade(nextScene, mode, fadeOutDuration, fadeInDuration, fadeColor);
         else

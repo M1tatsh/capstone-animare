@@ -262,8 +262,8 @@ MonoBehaviour:
   climbingJumpMultiplier: 0.8
   snapToClimbableCenter: 1
   climbingRegrabDelay: 0.2
-  climbingGrabSound: {fileID: 0}
-  climbingStepSound: {fileID: 0}
+  climbingGrabSound: {fileID: 11400000, guid: c2bac67722f37ac40a0a6db96fef335b, type: 2}
+  climbingStepSound: {fileID: 11400000, guid: c2bac67722f37ac40a0a6db96fef335b, type: 2}
   climbingStepInterval: 0.25
   allowCarrying: 1
   carrySpeedMultiplier: 0.5
@@ -272,8 +272,8 @@ MonoBehaviour:
   liftDuration: 0.15
   maximumBlockFall: 20
   blockFallTimePerUnit: 0.06
-  pickUpSound: {fileID: 0}
-  putDownSound: {fileID: 0}
+  pickUpSound: {fileID: 11400000, guid: 2aab41567fd851648a8646f7b918999f, type: 2}
+  putDownSound: {fileID: 11400000, guid: 22610883c910a10469d2f652ab41acc8, type: 2}
   carryBlockedSound: {fileID: 0}
   grid: {fileID: 0}
 --- !u!114 &-1401167691037079110
@@ -338,10 +338,10 @@ MonoBehaviour:
   reaperSound: {fileID: 0}
   foxSound: {fileID: 11400000, guid: b699c8b485c5d4c47b20d0af77cb7893, type: 2}
   rabbitSound: {fileID: 11400000, guid: 8a8f8417cea5a6e4382e963b1285905b, type: 2}
-  crowSound: {fileID: 0}
-  antSound: {fileID: 0}
-  monkeySound: {fileID: 0}
-  bearSound: {fileID: 0}
+  crowSound: {fileID: 11400000, guid: ba7eafc31f91246499620af3795268d0, type: 2}
+  antSound: {fileID: 11400000, guid: f49b13d790ea87d4689a999755d3d457, type: 2}
+  monkeySound: {fileID: 11400000, guid: e2e7dc9909d9a4b4b9289f71d671861a, type: 2}
+  bearSound: {fileID: 11400000, guid: 60f875b6d362e6e43898ffde32a29d8d, type: 2}
   foxUnlocked: 0
   rabbitUnlocked: 0
   crowUnlocked: 0
@@ -394,7 +394,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.GlideAbility
   glideFallSpeed: 1.5
   glideAcceleration: 40
-  glideStartSound: {fileID: 0}
+  glideStartSound: {fileID: 11400000, guid: ea388a7302b85744ea650e77ca3e503d, type: 2}
 --- !u!114 &7787581057099762274
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -409,8 +409,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.ShrinkAbility
   shrinkScale: 0.2
   shrunkJumpScale: 0.5
-  shrinkSound: {fileID: 0}
-  growSound: {fileID: 0}
+  shrinkSound: {fileID: 11400000, guid: 68ee61ad6724f8e40a9e1dcdf56e334c, type: 2}
+  growSound: {fileID: 11400000, guid: f504ff7e01e873447a7a3602cf6627ca, type: 2}
 --- !u!95 &-9149280644360051109
 Animator:
   serializedVersion: 7
@@ -517,8 +517,8 @@ MonoBehaviour:
   tailMaterial: {fileID: 0}
   tailColor: {r: 0.45, g: 0.28, b: 0.15, a: 1}
   tailWidth: 0.1
-  throwSound: {fileID: 0}
-  attachSound: {fileID: 0}
+  throwSound: {fileID: 11400000, guid: fc06a82d59fe781498c76905bd6f6aa0, type: 2}
+  attachSound: {fileID: 11400000, guid: 42f5c6291bc91eb47a96d5f179756dad, type: 2}
 --- !u!1 &3817237226668949842
 GameObject:
   m_ObjectHideFlags: 0

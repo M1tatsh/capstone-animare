@@ -10,11 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c559ed6bb61b94f41917f5f8c0ce536b, type: 3}
-  m_Name: SFX_TransformRabbit
+  m_Name: SFX_Glide
   m_EditorClassIdentifier: Assembly-CSharp::Data.Audio.SoundEffect
   clips:
-  - {fileID: 8300000, guid: 0e767325d3dbea74aa43de93af64cba3, type: 3}
+  - {fileID: 8300000, guid: cf2d3ff364cb5d148bfb4b0053ef510c, type: 3}
   volume: 1
-  pitchRange: {x: 1, y: 1}
+  pitchRange: {x: 0.95, y: 1.05}
   minimumTimeBetweenPlays: 0.05
   mixerGroupOverride: {fileID: 0}
