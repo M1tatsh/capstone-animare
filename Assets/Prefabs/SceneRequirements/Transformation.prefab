@@ -279,8 +279,8 @@ MonoBehaviour:
     form: 4
   - icon: {fileID: 21300000, guid: 6ca2fa47e7e39094c8bb1c039f7b6cad, type: 3}
     form: 5
-  - icon: {fileID: 0}
-    form: 1
+  - icon: {fileID: 21300000, guid: 85cbb0f15b2f96d49a30d91b03f3197a, type: 3}
+    form: 6
   iconDistance: 410
   iconSize: {x: 100, y: 100}
   centerIconSize: {x: 64, y: 64}

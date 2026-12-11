@@ -22,6 +22,7 @@ namespace Gameplay.Player
                 return;
             }
 
+            FormUnlockMemory.Remember(formToUnlock);
             formManager.SetFormUnlocked(formToUnlock, true);
 
             if (switchToFormNow)

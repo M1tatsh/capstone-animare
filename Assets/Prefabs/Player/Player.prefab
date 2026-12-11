@@ -326,20 +326,28 @@ MonoBehaviour:
   rabbitSlot: 2
   crowSlot: 3
   antSlot: 4
+  monkeySlot: 5
+  bearSlot: 6
   reaperModel: {fileID: 0}
   foxModel: {fileID: 0}
   rabbitModel: {fileID: 0}
   crowModel: {fileID: 0}
   antModel: {fileID: 0}
+  monkeyModel: {fileID: 0}
+  bearModel: {fileID: 0}
   reaperSound: {fileID: 0}
   foxSound: {fileID: 11400000, guid: b699c8b485c5d4c47b20d0af77cb7893, type: 2}
   rabbitSound: {fileID: 11400000, guid: 8a8f8417cea5a6e4382e963b1285905b, type: 2}
   crowSound: {fileID: 0}
   antSound: {fileID: 0}
-  foxUnlocked: 1
-  rabbitUnlocked: 1
+  monkeySound: {fileID: 0}
+  bearSound: {fileID: 0}
+  foxUnlocked: 0
+  rabbitUnlocked: 0
   crowUnlocked: 0
   antUnlocked: 0
+  monkeyUnlocked: 0
+  bearUnlocked: 1
 --- !u!114 &417637772631498720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,36 +363,6 @@ MonoBehaviour:
   extraJumps: 1
   jumpForceMultiplier: 1
   airJumpSound: {fileID: 11400000, guid: 8459971787d1a8440a07533bf5d5eaa2, type: 2}
---- !u!114 &7300000000000000001
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3719121380565931121}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7bdcedb764145ca9aa3a2c154acd4d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.SwingAbility
-  maxRopeLength: 7
-  minRopeLength: 1.5
-  throwSpeed: 40
-  swingGravity: 30
-  pumpAcceleration: 12
-  swingDamping: 0.15
-  maxSwingAngle: 110
-  attachPull: 0.4
-  releaseJumpSpeed: 6
-  fallGravity: 29.81
-  maxFallSpeed: 25
-  airControl: 6
-  maxFlightTime: 2
-  tailMaterial: {fileID: 0}
-  tailColor: {r: 0.45, g: 0.28, b: 0.15, a: 1}
-  tailWidth: 0.1
-  throwSound: {fileID: 0}
-  attachSound: {fileID: 0}
 --- !u!114 &1210778331805400983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -475,8 +453,16 @@ MonoBehaviour:
   climbingParameterName: isClimbing
   onClimbableParameterName: isOnClimbable
   carryingParameterName: isCarrying
+  jumpedTriggerName: Jumped
   minimumWalkSpeed: 0.1
   spriteFacesRight: 0
+  formAnimatorSets:
+  - form: 0
+    overrideController: {fileID: 0}
+  - form: 6
+    overrideController: {fileID: 22100000, guid: 9b362e0813ca15f4986d020bbbfa940b, type: 2}
+  - form: 4
+    overrideController: {fileID: 22100000, guid: a387af11a837e9a4f991883a10cd72bc, type: 2}
 --- !u!114 &4473623094835143168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -503,6 +489,36 @@ MonoBehaviour:
   smokeDrag: 3
   smokeSpinRange: {x: -90, y: 90}
   depthOffset: -0.5
+--- !u!114 &7300000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3719121380565931121}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bdcedb764145ca9aa3a2c154acd4d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.SwingAbility
+  maxRopeLength: 7
+  minRopeLength: 1.5
+  throwSpeed: 40
+  swingGravity: 30
+  pumpAcceleration: 12
+  swingDamping: 0.15
+  maxSwingAngle: 110
+  attachPull: 0.4
+  releaseJumpSpeed: 6
+  fallGravity: 29.81
+  maxFallSpeed: 25
+  airControl: 6
+  maxFlightTime: 2
+  tailMaterial: {fileID: 0}
+  tailColor: {r: 0.45, g: 0.28, b: 0.15, a: 1}
+  tailWidth: 0.1
+  throwSound: {fileID: 0}
+  attachSound: {fileID: 0}
 --- !u!1 &3817237226668949842
 GameObject:
   m_ObjectHideFlags: 0

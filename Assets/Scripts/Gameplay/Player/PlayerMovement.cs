@@ -1,6 +1,7 @@
 using Data.Audio;
 using Data.Scene;
 using DG.Tweening;
+using Gameplay.Puzzle;
 using Gameplay.Rotation;
 using UnityEngine;
 
@@ -203,6 +204,7 @@ namespace Gameplay.Player
 
         //Local instance objects and other monobehaviors
         private CollisionCheck collisionCheck;
+        private PlayerFormManager formManager;
         private Rigidbody rb;
         [SerializeField] BlockGrid grid;
 
@@ -213,6 +215,7 @@ namespace Gameplay.Player
         {
             rb = GetComponent<Rigidbody>();
             collisionCheck = GetComponent<CollisionCheck>();
+            formManager = GetComponent<PlayerFormManager>();
             baseHalfSize = halfSize;
             baseScale = transform.localScale;
 
@@ -309,7 +312,7 @@ namespace Gameplay.Player
             if (!isDashing)
             {
                 //carrying a block slows the player down.
-                float speedMultiplier = carriedBlock != null ? carrySpeedMultiplier : 1f;
+                float speedMultiplier = carriedBlock != null ? GetCarryMultiplier(carrySpeedMultiplier, 0.1f) : 1f;
 
                 velocity.x = Mathf.Clamp(moveInput * moveSpeed * speedMultiplier,
                     -maxMoveSpeed * speedMultiplier, maxMoveSpeed * speedMultiplier);
@@ -329,7 +332,7 @@ namespace Gameplay.Player
 
             if (isGrounded && jumpBufferTimer > 0f && !isDashing)
             {
-                Jump(carriedBlock != null ? jumpForce * carryJumpMultiplier : jumpForce);
+                Jump(carriedBlock != null ? jumpForce * GetCarryMultiplier(carryJumpMultiplier, 0f) : jumpForce);
                 isJumpPressed = false;
             }
 
@@ -862,6 +865,24 @@ namespace Gameplay.Player
         /// </summary>
         private float CarriedHeight => carriedBlock != null ? 1f : 0f;
 
+        private float GetCarryMultiplier(float multiplierAtWeightOne, float lowestMultiplier)
+        {
+            float weight = carriedBlock != null ? carriedBlock.Weight : 1f;
+            float multiplier = Mathf.LerpUnclamped(1f, multiplierAtWeightOne, weight);
+            return Mathf.Clamp(multiplier, lowestMultiplier, 1f);
+        }
+
+        private bool CanLiftBlock(HoldableBlock block)
+        {
+            if (!block.RequiresForm)
+                return true;
+
+            if (formManager == null)
+                formManager = GetComponent<PlayerFormManager>();
+
+            return formManager != null && formManager.CurrentForm == block.RequiredForm;
+        }
+
         /// <summary>
         /// The direction the player is facing 
         /// 
@@ -900,6 +921,12 @@ namespace Gameplay.Player
             int row = BlockGrid.CellIndex(vertical);
             if (!grid.TryGetHoldableAt(view, column, row, out HoldableBlock block))
                 return false;
+
+            if (!CanLiftBlock(block))
+            {
+                PlayPlayerSound(carryBlockedSound);
+                return true;
+            }
 
             //something resting on top of the block, or no room over the player's head to carry it.
             float headHeight = vertical + halfSize.y;
@@ -1021,6 +1048,9 @@ namespace Gameplay.Player
         {
             int playerLayer = DepthLayer;
 
+            if (TryFindPressurePlateDepth(column, landingRow, playerLayer, out int plateDepth))
+                return plateDepth;
+
             if (grid.AllowDepthPulling && grid.TryGetDepth(view, column, landingRow - 1, false, playerLayer, out int groundDepth))
             {
                 Vector3Int onGround = ViewAxes.Right(view) * column 
@@ -1032,6 +1062,38 @@ namespace Gameplay.Player
             }
 
             return playerLayer;
+        }
+
+        private bool TryFindPressurePlateDepth(int column, int landingRow, int playerLayer, out int plateDepth)
+        {
+            plateDepth = 0;
+            bool foundPlate = false;
+            Vector3Int rightAxis = ViewAxes.Right(view);
+            Vector3Int forwardAxis = ViewAxes.Forward(view);
+
+            foreach (PressurePlate plate in FindObjectsByType<PressurePlate>())
+            {
+                if (!plate.gameObject.activeInHierarchy)
+                    continue;
+
+                Vector3Int plateCell = plate.Cell;
+                int plateColumn = plateCell.x * rightAxis.x + plateCell.y * rightAxis.y + plateCell.z * rightAxis.z;
+                int candidateDepth = plateCell.x * forwardAxis.x + plateCell.y * forwardAxis.y + plateCell.z * forwardAxis.z;
+
+                if (plateColumn != column || plateCell.y != landingRow)
+                    continue;
+
+                if (grid.HasBlockAt(plateCell))
+                    continue;
+
+                if (!foundPlate || Mathf.Abs(candidateDepth - playerLayer) < Mathf.Abs(plateDepth - playerLayer))
+                {
+                    plateDepth = candidateDepth;
+                    foundPlate = true;
+                }
+            }
+
+            return foundPlate;
         }
 
         #endregion

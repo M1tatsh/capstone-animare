@@ -155,6 +155,7 @@ namespace Gameplay.Save
         public static void ClearProgress()
         {
             collectedItemIds.Clear();
+            FormUnlockMemory.Clear();
         }
 
         #endregion
@@ -293,10 +294,15 @@ namespace Gameplay.Save
             PlayerFormManager formManager = player.GetComponent<PlayerFormManager>();
             if (formManager != null)
             {
+                FormUnlockMemory.Clear();
+
                 foreach (PlayerForm form in Enum.GetValues(typeof(PlayerForm)))
                 {
                     bool unlocked = data.unlockedForms.Contains(form.ToString());
                     formManager.SetFormUnlocked(form, unlocked);
+
+                    if (unlocked)
+                        FormUnlockMemory.Remember(form);
                 }
 
                 if (Enum.TryParse(data.currentForm, out PlayerForm savedForm))

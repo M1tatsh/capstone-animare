@@ -24,7 +24,7 @@
     min-height: 180px;
     flex-direction: row;
     align-items: center;
-    padding: 14px 56px 14px 18px;
+    padding: 14px 56px 44px 18px;
     background-color: rgba(20, 18, 28, 0.9);
     border-width: 2px;
     border-color: rgb(235, 230, 210);
@@ -65,7 +65,8 @@
     position: absolute;
     right: 14px;
     bottom: 10px;
-    align-items: flex-end;
+    flex-direction: row-reverse;
+    align-items: center;
 }
 
 .cutscene-advance-icon {
@@ -75,6 +76,7 @@
 }
 
 .cutscene-hint {
+    margin-right: 8px;
     color: rgb(180, 175, 160);
     font-size: 18px;
     -unity-font-definition: url("project://database/Assets/Art/UI/Font/m6x11plus.ttf?fileID=12800000&guid=5c4849afec005f14bb5956122a7bc595&type=3#m6x11plus");

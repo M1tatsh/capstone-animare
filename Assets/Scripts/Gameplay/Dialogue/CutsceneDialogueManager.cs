@@ -24,6 +24,7 @@ namespace Gameplay.Dialogue
         [SerializeField] private Sprite lastPageIcon;
         [SerializeField] private float iconBounceHeight = 6f;
         [SerializeField] private float iconBounceDuration = 0.4f;
+        [SerializeField] private bool showPageHint = true;
         [SerializeField] private string nextPageHint = "[F] Next";
         [SerializeField] private string lastPageHint = "[F] Close";
 
@@ -261,8 +262,10 @@ namespace Gameplay.Dialogue
 
             advanceIconElement.style.backgroundImage = hasIcon ? new StyleBackground(pageIcon) : new StyleBackground(StyleKeyword.None);
             advanceIconElement.style.display = hasIcon ? DisplayStyle.Flex : DisplayStyle.None;
-            hintLabel.text = isLastPage ? lastPageHint : nextPageHint;
-            hintLabel.style.display = hasIcon ? DisplayStyle.None : DisplayStyle.Flex;
+            string pageHint = isLastPage ? lastPageHint : nextPageHint;
+            bool hasHint = showPageHint && !string.IsNullOrEmpty(pageHint);
+            hintLabel.text = hasHint ? pageHint : "";
+            hintLabel.style.display = hasHint || !hasIcon ? DisplayStyle.Flex : DisplayStyle.None;
 
             SoundEffect pageSound = page.voiceSound != null ? page.voiceSound : defaultTypingSound;
             typewriter.StartTyping(page.text, pageSound, charactersPerSecond);

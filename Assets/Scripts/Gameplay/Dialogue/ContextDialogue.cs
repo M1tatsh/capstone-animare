@@ -86,6 +86,7 @@ namespace Gameplay.Dialogue
         [Header("Events")]
         [Tooltip("Runs when the player presses Interact while the prompt is showing (not while paging through dialogue).")]
         [SerializeField] private UnityEvent onInteract = new UnityEvent();
+        [SerializeField] private UnityEvent onDialogueFinished = new UnityEvent();
 
         public string PromptText => promptText;
         public Sprite PromptImage => promptImage;
@@ -143,6 +144,7 @@ namespace Gameplay.Dialogue
         /// Runs when the player presses Interact next to this object. Other scripts can add listeners in code.
         /// </summary>
         public UnityEvent OnInteract => onInteract;
+        public UnityEvent OnDialogueFinished => onDialogueFinished;
 
         /// <summary>
         /// Changes the prompt while the game runs (for example a door switching from locked to unlocked).
@@ -174,6 +176,11 @@ namespace Gameplay.Dialogue
         public void Interact()
         {
             onInteract.Invoke();
+        }
+
+        public void FinishDialogue()
+        {
+            onDialogueFinished.Invoke();
         }
 
         void OnDrawGizmosSelected()

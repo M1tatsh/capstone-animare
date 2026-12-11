@@ -278,7 +278,10 @@ namespace Gameplay.Player
                 return;
             }
 
-            if (dialogueManager != null && dialogueManager.HasSomethingToShow)
+            bool isReadingDialogue = dialogueManager != null
+                && (dialogueManager.IsInConversation || dialogueManager.IsShowingTutorial);
+
+            if (isReadingDialogue)
             {
                 dialogueManager.Interact();
                 return;
@@ -286,6 +289,12 @@ namespace Gameplay.Player
 
             if (playerMovement.TryPickUpBlock())
             {
+                return;
+            }
+
+            if (dialogueManager != null && dialogueManager.HasSomethingToShow)
+            {
+                dialogueManager.Interact();
                 return;
             }
 
