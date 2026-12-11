@@ -29120,16 +29120,20 @@ PrefabInstance:
       value: '[F] Enter'
       objectReference: {fileID: 0}
     - target: {fileID: 4140292969154650159, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.6764
+      objectReference: {fileID: 0}
+    - target: {fileID: 4140292969154650159, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -13
+      value: -21
       objectReference: {fileID: 0}
     - target: {fileID: 4140292969154650159, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 16
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4140292969154650159, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 4140292969154650159, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -29201,7 +29205,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8918972045182421341, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: nextScene
-      value: LVL3_0
+      value: LVL3_1
       objectReference: {fileID: 0}
     - target: {fileID: 9065607887865519972, guid: 304c232148fb7544f8d3a5f428ba448a, type: 3}
       propertyPath: m_Name
